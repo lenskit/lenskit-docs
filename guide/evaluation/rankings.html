@@ -13,7 +13,7 @@
 <meta property="og:description" content="The lenskit.metrics.ranking module contains the core top- N ranking accuracy metrics (including rank-oblivious list metrics like precision, recall, and hit rate). Ranking metrics extend the Ranking..." />
 <meta name="description" content="The lenskit.metrics.ranking module contains the core top- N ranking accuracy metrics (including rank-oblivious list metrics like precision, recall, and hit rate). Ranking metrics extend the Ranking..." />
 
-    <title>Evaluating Top-N Rankings &#8212; LensKit 2026.6.0.dev48+g177ea8a7 documentation</title>
+    <title>Evaluating Top-N Rankings &#8212; LensKit 2026.6.0.dev53+g85210ec8 documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=dfef8343"></script>
+    <script src="../../_static/documentation_options.js?v=21f60f46"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -59,6 +59,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/evaluation/rankings';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -149,8 +150,8 @@
       
     
     
-    <img src="../../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.0.dev48+g177ea8a7 documentation - Home"/>
-    <img src="../../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.0.dev48+g177ea8a7 documentation - Home"/>
+    <img src="../../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.0.dev53+g85210ec8 documentation - Home"/>
+    <img src="../../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.0.dev53+g85210ec8 documentation - Home"/>
   
   
 </a></div>
@@ -667,17 +668,53 @@ or graded relevance scores).</p>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">RBP</span></code></p></td>
 <td><p>Evaluate recommendations with rank-biased precision <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../../references.html#id54" title="Alistair Moffat and Justin Zobel. Rank-biased precision for measurement of retrieval effectiveness. Transactions on Information Systems, 27(1):2:1-27, December 2008. doi:10.1145/1416950.1416952.">MZ08</a>]</span>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogRBP</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">IPSRBP</span></code></p></td>
+<td><p>Rank-biased precision <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../../references.html#id54" title="Alistair Moffat and Justin Zobel. Rank-biased precision for measurement of retrieval effectiveness. Transactions on Information Systems, 27(1):2:1-27, December 2008. doi:10.1145/1416950.1416952.">MZ08</a>]</span> corrected for missing-not-at-random</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogRBP</span></code></p></td>
 <td><p>Evaluate recommendations with the natural logarithm of rank-biased precision,</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">NDCG</span></code></p></td>
-<td><p>Compute the normalized discounted cumulative gain <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../../references.html#id45" title="Kalervo Järvelin and Jaana Kekäläinen. Cumulated gain-based evaluation of IR techniques. ACM Transactions on Information Systems, 20(4):422–446, October 2002. doi:10.1145/582415.582418.">JarvelinKekalainen02</a>]</span>.</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">NDCG</span></code></p></td>
+<td><p>Compute the normalized discounted cumulative gain <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../../references.html#id45" title="Kalervo Järvelin and Jaana Kekäläinen. Cumulated gain-based evaluation of IR techniques. ACM Transactions on Information Systems, 20(4):422–446, October 2002. doi:10.1145/582415.582418.">JarvelinKekalainen02</a>]</span>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">DCG</span></code></p></td>
-<td><p>Compute the _unnormalized_ discounted cumulative gain <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../../references.html#id45" title="Kalervo Järvelin and Jaana Kekäläinen. Cumulated gain-based evaluation of IR techniques. ACM Transactions on Information Systems, 20(4):422–446, October 2002. doi:10.1145/582415.582418.">JarvelinKekalainen02</a>]</span>.</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">DCG</span></code></p></td>
+<td><p>Compute the _unnormalized_ discounted cumulative gain <span class="bibtex-citation" id="id5">[<a class="reference internal" href="../../references.html#id45" title="Kalervo Järvelin and Jaana Kekäläinen. Cumulated gain-based evaluation of IR techniques. ACM Transactions on Information Systems, 20(4):422–446, October 2002. doi:10.1145/582415.582418.">JarvelinKekalainen02</a>]</span>.</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+</section>
+<section id="unbiased-evaluation">
+<h3>Unbiased Evaluation<a class="headerlink" href="#unbiased-evaluation" title="Link to this heading">#</a></h3>
+<p>Logged implicit feedback is missing-not-at-random: popular items are more likely
+to be presented, and therefore more likely to be interacted with, so metrics
+measured over such a log reward accuracy on popular items more than accuracy on
+long-tail ones <span class="bibtex-citation" id="id6">[]</span>.
+<code class="xref py py-class docutils literal notranslate"><span class="pre">IPSRBP</span></code> corrects for this with inverse propensity
+scoring, weighting each observed relevant item by the inverse of its propensity
+to be observed.</p>
+<p>Propensities are supplied by a <code class="xref py py-class docutils literal notranslate"><span class="pre">PropensityModel</span></code>.
+<code class="xref py py-class docutils literal notranslate"><span class="pre">PopularityPropensity</span></code> takes them to be proportional to
+item popularity in the training data, and needs no configuration:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">propensity</span> <span class="o">=</span> <span class="n">PopularityPropensity</span><span class="p">(</span><span class="n">split</span><span class="o">.</span><span class="n">train</span><span class="p">)</span>
+<span class="n">mc</span><span class="o">.</span><span class="n">add_metric</span><span class="p">(</span><span class="n">RBP</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+<span class="n">mc</span><span class="o">.</span><span class="n">add_metric</span><span class="p">(</span><span class="n">IPSRBP</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">propensity</span><span class="o">=</span><span class="n">propensity</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><code class="xref py py-class docutils literal notranslate"><span class="pre">PowerLawPropensity</span></code> instead applies the
+select-then-interact correction of
+<span class="bibtex-citation" id="id7"></span>, and takes their power-law exponent
+<span class="math notranslate nohighlight">\(\gamma\)</span>.  <code class="xref py py-func docutils literal notranslate"><span class="pre">estimate_power_law_gamma()</span></code> fits one from
+a set of recommendations:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">gamma</span> <span class="o">=</span> <span class="n">estimate_power_law_gamma</span><span class="p">(</span><span class="n">recs</span><span class="p">,</span> <span class="n">split</span><span class="o">.</span><span class="n">train</span><span class="p">)</span>
+<span class="n">mc</span><span class="o">.</span><span class="n">add_metric</span><span class="p">(</span><span class="n">IPSRBP</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">propensity</span><span class="o">=</span><span class="n">PowerLawPropensity</span><span class="p">(</span><span class="n">split</span><span class="o">.</span><span class="n">train</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="n">gamma</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Estimate propensities from the training data, not from the test data being
+measured: the unbiasedness argument holds them fixed with respect to the
+observations they weight.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.6.</span></p>
 </div>
 </section>
 </section>
@@ -753,6 +790,7 @@ as popularity/obscurity or diversity.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#included-effectiveness-metrics">Included Effectiveness Metrics</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-and-set-metrics">List and Set Metrics</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ranked-list-metrics">Ranked List Metrics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unbiased-evaluation">Unbiased Evaluation</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beyond-accuracy">Beyond Accuracy</a></li>
@@ -799,7 +837,7 @@ as popularity/obscurity or diversity.</p>
   </p>
 </div>
       
-        <div class="footer-item">LensKit version 2026.6.0.dev48+g177ea8a7.</div>
+        <div class="footer-item">LensKit version 2026.6.0.dev53+g85210ec8.</div>
       
         <div class="footer-item"><p>
     This material is partially based upon work supported by the National Science Foundation under

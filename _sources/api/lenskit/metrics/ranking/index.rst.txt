@@ -24,11 +24,17 @@ Classes
    /api/lenskit/metrics/ranking/ListGini
    /api/lenskit/metrics/ranking/Hit
    /api/lenskit/metrics/ranking/ILS
+   /api/lenskit/metrics/ranking/IPSRBP
    /api/lenskit/metrics/ranking/LogRBP
    /api/lenskit/metrics/ranking/AveragePrecision
    /api/lenskit/metrics/ranking/MeanPopRank
    /api/lenskit/metrics/ranking/Precision
    /api/lenskit/metrics/ranking/Recall
+   /api/lenskit/metrics/ranking/FieldPropensity
+   /api/lenskit/metrics/ranking/PopularityPropensity
+   /api/lenskit/metrics/ranking/PowerLawPropensity
+   /api/lenskit/metrics/ranking/PropensityModel
+   /api/lenskit/metrics/ranking/UniformPropensity
    /api/lenskit/metrics/ranking/RBP
    /api/lenskit/metrics/ranking/RecipRank
    /api/lenskit/metrics/ranking/GeometricRankWeight
@@ -46,11 +52,17 @@ Classes
    lenskit.metrics.ranking.ListGini
    lenskit.metrics.ranking.Hit
    lenskit.metrics.ranking.ILS
+   lenskit.metrics.ranking.IPSRBP
    lenskit.metrics.ranking.LogRBP
    lenskit.metrics.ranking.AveragePrecision
    lenskit.metrics.ranking.MeanPopRank
    lenskit.metrics.ranking.Precision
    lenskit.metrics.ranking.Recall
+   lenskit.metrics.ranking.FieldPropensity
+   lenskit.metrics.ranking.PopularityPropensity
+   lenskit.metrics.ranking.PowerLawPropensity
+   lenskit.metrics.ranking.PropensityModel
+   lenskit.metrics.ranking.UniformPropensity
    lenskit.metrics.ranking.RBP
    lenskit.metrics.ranking.RecipRank
    lenskit.metrics.ranking.GeometricRankWeight
@@ -64,6 +76,7 @@ Functions
 .. autoapisummary::
 
    lenskit.metrics.ranking.log_rank_biased_precision
+   lenskit.metrics.ranking.estimate_power_law_gamma
    lenskit.metrics.ranking.rank_biased_precision
 
 
@@ -96,6 +109,34 @@ Package Contents
    :returns: The natural log of the RBP score, or ``-inf`` when no position is relevant.
 
    :Stability: Experimental
+
+
+.. py:function:: estimate_power_law_gamma(recs, data, *, n = 50, count = 'users', exclude_quantile = 0.005)
+
+   Fit the power-law exponent :math:`\gamma` of a recommender's presentation
+   bias :cite:p:`yangUnbiasedOfflineRecommender2018`.
+
+   Let :math:`f(n^*)` be the average number of times an item of observed
+   popularity :math:`n^*` is recommended.  Presentation is modelled as
+   :math:`\hat{P}^{\mathrm{select}}_i \propto (n^*_i)^\gamma \propto f(n^*_i)`,
+   so :math:`\gamma` is the slope of :math:`\log f` against :math:`\log n^*`.
+   The paper writes the fit as a sum over ordered pairs of popularity levels,
+   which is the least-squares slope computed here.
+
+   The result is the ``gamma`` accepted by :class:`PopularityPropensity`.  It
+   is unreliable for recommenders that show nearly the same list to every user,
+   since then :math:`f` is supported on only the most popular items.
+
+   :param recs: Recommendations from the algorithm being characterized.
+   :param data: The dataset supplying observed item popularity.
+   :param n: Truncate recommendation lists to this length; the paper uses 50.
+   :param count: Whether to count distinct users or total interactions.
+   :param exclude_quantile: Drop this fraction of the most popular items before fitting; the
+                            paper drops the top 0.5%.
+
+   :returns: The estimated exponent :math:`\gamma`.
+
+   :Stability: Caller
 
 
 .. py:function:: rank_biased_precision(good, weights, normalization = 1.0)

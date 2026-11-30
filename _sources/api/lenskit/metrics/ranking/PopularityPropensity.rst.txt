@@ -1,0 +1,39 @@
+lenskit.metrics.ranking.PopularityPropensity
+============================================
+
+.. py:class:: lenskit.metrics.ranking.PopularityPropensity(data, *, count = 'users', max_weight = None, clip_quantile = None)
+   :canonical: lenskit.metrics.ranking._propensity.PopularityPropensity
+
+   Bases: :py:obj:`_CountPropensity`
+
+
+   Estimate observation propensities as proportional to observed popularity:
+
+   .. math::
+       \hat{P}_i \propto n^*_i
+
+   for observed interaction count :math:`n^*_i`.  An item with many
+   interactions was easy to encounter, so an interaction with a rare item is
+   stronger evidence of preference and :math:`w_i = 1 / P_i` makes it count for
+   more.
+
+   .. warning::
+
+       This model under-corrects relative to the select-then-interact model of
+       :cite:t:`yangUnbiasedOfflineRecommender2018`.  Its exponent of 1
+       corresponds to :math:`\gamma = 1`, below their fitted range of 1.55 to
+       3.07.  Use :class:`PowerLawPropensity` with a calibrated
+       :math:`\gamma` to reproduce their estimator.
+
+   Estimate propensities from training data.  The unbiasedness argument holds
+   the propensities fixed with respect to the observations being weighted,
+   which fails when they are drawn from the same test observations.
+
+   :param data: The dataset, normally the training split, supplying item popularity.
+   :param count: Whether to count distinct users or total interactions.
+   :param max_weight: Cap on inverse propensity weights, for variance control.
+   :param clip_quantile: Cap weights at this quantile of the weight distribution over the
+                         items of ``data``.  Applied together with ``max_weight``.
+
+   :Stability: Caller
+
