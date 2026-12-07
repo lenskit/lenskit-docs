@@ -1,33 +1,54 @@
 lenskit.metrics.ranking.PopularityPropensity
 ============================================
 
-.. py:class:: lenskit.metrics.ranking.PopularityPropensity(data, *, count = 'users', max_weight = None, clip_quantile = None)
+.. py:class:: lenskit.metrics.ranking.PopularityPropensity(data, *, power_law_gamma = 1.0, count = 'users', max_weight = None, clip_quantile = None)
    :canonical: lenskit.metrics.ranking._propensity.PopularityPropensity
 
-   Bases: :py:obj:`_CountPropensity`
+   Bases: :py:obj:`PropensityModel`
 
 
-   Estimate observation propensities as proportional to observed popularity:
+   Estimate observation propensities observed interaction frequency in a dataset.
+
+   This estimates propensities that are proportional to observed popularity or
+   interaction frequency with an optional power-law correction
+   :cite:p:`yangUnbiasedOfflineRecommender2018`.  An item is observed
+   if a recommender presents it and the user then interacts with it.  Modelling
+   presentation as a power law in observed popularity and eliminating the unobservable
+   true popularity gives
 
    .. math::
-       \hat{P}_i \propto n^*_i
+       \hat{P}_i \propto (n^*_i)^{\frac{\gamma + 1}{2}}
 
    for observed interaction count :math:`n^*_i`.  An item with many
    interactions was easy to encounter, so an interaction with a rare item is
    stronger evidence of preference and :math:`w_i = 1 / P_i` makes it count for
-   more.
+   more.  The constant of proportionality puts the most popular item at
+   :math:`\hat{P}_i = 1`, so every weight is at least 1.  Items with no
+   interactions, and items absent from ``data`` entirely, are counted as one
+   interaction and therefore take the largest weight.
+
+   When :math:`\gamma=1` (the default), the propensities are proportional to
+   observed popularity without any correction.
+
+   ``gamma`` is the exponent as defined in the paper; the :math:`(\gamma+1)/2`
+   correction is applied here.  Optimal correction values depend on the dataset,
+   including on the algorithm that produced the logged data. Values reported by
+   :cite:t:`yangUnbiasedOfflineRecommender2018` run from about 1.5 to 3, and
+   :func:`estimate_power_law_gamma` will fit a suitable :math:`\gamma` value.
+
+   .. note::
+
+       Construct the propensity model from the **training** data, not test.
+       The unbiasedness argument holds the propensities fixed with respect
+       to the observations being weighted, which fails when they are drawn
+       from the same test observations.
 
    .. warning::
 
-       This model under-corrects relative to the select-then-interact model of
-       :cite:t:`yangUnbiasedOfflineRecommender2018`.  Its exponent of 1
-       corresponds to :math:`\gamma = 1`, below their fitted range of 1.55 to
-       3.07.  Use :class:`PowerLawPropensity` with a calibrated
-       :math:`\gamma` to reproduce their estimator.
-
-   Estimate propensities from training data.  The unbiasedness argument holds
-   the propensities fixed with respect to the observations being weighted,
-   which fails when they are drawn from the same test observations.
+       The default configuration of this model under-corrects relative to the
+       select-then-interact model of :cite:t:`yangUnbiasedOfflineRecommender2018`.
+       Its exponent of 1 corresponds to :math:`\gamma = 1`, below their fitted range
+       of 1.55 to 3.07.  Use a calibrated :math:`\gamma` to reproduce their estimator.
 
    :param data: The dataset, normally the training split, supplying item popularity.
    :param count: Whether to count distinct users or total interactions.
@@ -35,5 +56,32 @@ lenskit.metrics.ranking.PopularityPropensity
    :param clip_quantile: Cap weights at this quantile of the weight distribution over the
                          items of ``data``.  Applied together with ``max_weight``.
 
-   :Stability: Caller
+   :Stability: Experimental
+
+
+   .. py:attribute:: gamma
+      :type:  float
+
+      The gamma term for power-law correction.
+
+
+   .. py:attribute:: item_propensities
+      :type:  pandas.Series
+
+      Propensity of each item in the source dataset.
+
+
+   .. py:attribute:: missing_propensity
+      :type:  float
+
+      Propensity of items absent from the source dataset.
+
+
+   .. py:method:: propensities(items)
+
+      Compute the observation propensity of each item, in :math:`(0, 1]`.
+
+      This is normally applied to the test items, since propensities describe
+      the observation of relevant items.
+
 
