@@ -13,7 +13,7 @@
 <meta property="og:description" content="Data abstractions and data set access. Submodules: Attributes: Classes: Functions: Package Contents: Exported Aliases:" />
 <meta name="description" content="Data abstractions and data set access. Submodules: Attributes: Classes: Functions: Package Contents: Exported Aliases:" />
 
-    <title>lenskit.data &#8212; LensKit 2026.6.0.dev80+ged4ca6c1 documentation</title>
+    <title>lenskit.data &#8212; LensKit 2026.6.0.dev86+g8551674b documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=69c55c56"></script>
+    <script src="../../../_static/documentation_options.js?v=2e32caa5"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -149,8 +149,8 @@
       
     
     
-    <img src="../../../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.0.dev80+ged4ca6c1 documentation - Home"/>
-    <img src="../../../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.0.dev80+ged4ca6c1 documentation - Home"/>
+    <img src="../../../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.0.dev86+g8551674b documentation - Home"/>
+    <img src="../../../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.0.dev86+g8551674b documentation - Home"/>
   
   
 </a></div>
@@ -1069,16 +1069,19 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#lenskit.data.from_interactions_df" title="lenskit.data.from_interactions_df"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_interactions_df</span></code></a>(df, *[, user_col, item_col, ...])</p></td>
 <td><p>Create a dataset from a data frame of ratings or other user-item</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#lenskit.data.key_dict" title="lenskit.data.key_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">key_dict</span></code></a>(kt)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#lenskit.data.id_array" title="lenskit.data.id_array"><code class="xref py py-obj docutils literal notranslate"><span class="pre">id_array</span></code></a>(ids)</p></td>
+<td><p>Create an Arrow array of a sequence of IDs, intelligently selecting</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#lenskit.data.key_dict" title="lenskit.data.key_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">key_dict</span></code></a>(kt)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#lenskit.data.flatten_dict" title="lenskit.data.flatten_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flatten_dict</span></code></a>(data)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#lenskit.data.flatten_dict" title="lenskit.data.flatten_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flatten_dict</span></code></a>(data)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#lenskit.data.unflatten_dict" title="lenskit.data.unflatten_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unflatten_dict</span></code></a>(data, *[, sep])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#lenskit.data.unflatten_dict" title="lenskit.data.unflatten_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unflatten_dict</span></code></a>(data, *[, sep])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#lenskit.data.xopen" title="lenskit.data.xopen"><code class="xref py py-obj docutils literal notranslate"><span class="pre">xopen</span></code></a>(…)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#lenskit.data.xopen" title="lenskit.data.xopen"><code class="xref py py-obj docutils literal notranslate"><span class="pre">xopen</span></code></a>(…)</p></td>
 <td><p>Open a file with the appropriate compression mode.</p></td>
 </tr>
 </tbody>
@@ -1120,6 +1123,24 @@ inferred and floating-point values are assumed to be seconds.</p></li>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="Dataset.html#lenskit.data.Dataset" title="lenskit.data._dataset.Dataset">lenskit.data._dataset.Dataset</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lenskit.data.id_array">
+<span class="sig-prename descclassname"><span class="pre">lenskit.data.</span></span><span class="sig-name descname"><span class="pre">id_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ids</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lenskit.data.id_array" title="Link to this definition">#</a></dt>
+<dd><p>Create an Arrow array of a sequence of IDs, intelligently selecting
+an appropriate type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ids</strong> (<a class="reference internal" href="types/index.html#lenskit.data.types.IDSequence" title="lenskit.data.types.IDSequence"><em>lenskit.data.types.IDSequence</em></a>) – The sequence of IDs to convert into an array.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An Arrow array containing the IDs.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://arrow.apache.org/docs/python/generated/pyarrow.Array.html#pyarrow.Array" rel="noreferrer" target="_blank" title="(in Apache Arrow v26.0.1)">pyarrow.Array</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1320,6 +1341,7 @@ mode is binary.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#package-contents">Package Contents</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.data.from_interactions_df"><code class="docutils literal notranslate"><span class="pre">from_interactions_df()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.data.id_array"><code class="docutils literal notranslate"><span class="pre">id_array()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.data.GenericKey"><code class="docutils literal notranslate"><span class="pre">GenericKey</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.data.key_dict"><code class="docutils literal notranslate"><span class="pre">key_dict()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.data.flatten_dict"><code class="docutils literal notranslate"><span class="pre">flatten_dict()</span></code></a></li>
@@ -1384,7 +1406,7 @@ mode is binary.</p>
   </p>
 </div>
       
-        <div class="footer-item">LensKit version 2026.6.0.dev80+ged4ca6c1.</div>
+        <div class="footer-item">LensKit version 2026.6.0.dev86+g8551674b.</div>
       
         <div class="footer-item"><p>
     This material is partially based upon work supported by the National Science Foundation under
