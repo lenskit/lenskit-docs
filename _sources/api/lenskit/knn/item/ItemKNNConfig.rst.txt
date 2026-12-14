@@ -61,9 +61,28 @@ lenskit.knn.item.ItemKNNConfig
       affects performance, not behavior.
 
 
+   .. py:attribute:: centering
+      :type:  Literal['item', 'global']
+      :value: 'item'
+
+
+      How to center ratings before computing similarities (explicit feedback
+      only).  ``"item"`` subtracts each item's mean rating; ``"global"`` subtracts
+      the global mean of all training ratings, following the global mean-centering
+      idea of :cite:t:`wiyono:gmcc`.  In both cases, scores are computed from
+      item-mean-centered ratings; this option only changes the similarities.
+
+      Global centering keeps LensKit's cosine similarity over full item vectors,
+      so it is not the full GMCC measure, which normalizes over co-rating users
+      only.
+
+
    .. py:method:: clamp_min_sim(sim)
       :staticmethod:
 
+
+
+   .. py:method:: check_centering()
 
 
    .. py:property:: explicit

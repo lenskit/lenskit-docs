@@ -1,0 +1,39 @@
+lenskit.metrics.ranking.PropensityModel
+=======================================
+
+.. py:class:: lenskit.metrics.ranking.PropensityModel
+   :canonical: lenskit.metrics.ranking._propensity.PropensityModel
+
+   Bases: :py:obj:`abc.ABC`
+
+
+   Base class for observation propensity models.
+
+   A propensity model maps items to the probability :math:`P_i` that a user's
+   interaction with the item is observed, and to the inverse propensity weight
+   :math:`w_i = 1 / P_i` applied by IPS estimators.
+
+   Propensities are identified only up to a constant of proportionality
+   :cite:p:`yangUnbiasedOfflineRecommender2018`.  Self-normalized estimators
+   are invariant to that constant; unnormalized ones are not, so subclasses
+   should document the scale they adopt.
+
+   :Stability: Caller
+
+
+   .. py:method:: propensities(items)
+      :abstractmethod:
+
+
+      Compute the observation propensity of each item, in :math:`(0, 1]`.
+
+      This is normally applied to the test items, since propensities describe
+      the observation of relevant items.
+
+
+
+   .. py:method:: weights(items)
+
+      Compute the inverse propensity weight of each item.
+
+
