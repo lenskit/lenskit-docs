@@ -13,11 +13,21 @@ lenskit.metrics.predict.RMSE
        \sum_{r_{ui} \in R} \left(r_{ui} - s(i|u)\right)^2
 
    This metric does not do any fallbacks; if you want to compute RMSE with
-   fallback predictions (e.g. usign a bias model when a collaborative filter
+   fallback predictions (e.g. using a bias model when a collaborative filter
    cannot predict), generate predictions with
    :class:`~lenskit.basic.FallbackScorer`.
 
    :Stability: Caller
+
+
+   .. py:attribute:: OPT_DIRECTION
+      :type:  Final[lenskit.metrics.OptDirection]
+      :value: 'min'
+
+
+      The default optimization direction for this metric.
+
+      Metrics with no specific good or bad value should have a direction of ``None``.
 
 
    .. py:method:: measure_list(predictions, test = None, /)
@@ -46,7 +56,7 @@ lenskit.metrics.predict.RMSE
 
    .. py:method:: create_accumulator()
 
-      Creaet an accumulator to aggregate per-list measurements into summary
+      Create an accumulator to aggregate per-list measurements into summary
       metrics.
 
       Each result from :meth:`measure_list` is passed to

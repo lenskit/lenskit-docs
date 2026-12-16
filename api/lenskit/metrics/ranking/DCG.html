@@ -11,7 +11,7 @@
 <meta property="og:url" content="api/lenskit/metrics/ranking/DCG.html" />
 <meta property="og:site_name" content="LensKit" />
 
-    <title>lenskit.metrics.ranking.DCG &#8212; LensKit 2026.6.1.dev2+g70daea44 documentation</title>
+    <title>lenskit.metrics.ranking.DCG &#8212; LensKit 2026.6.1.dev7+g5a826e65 documentation</title>
   
   
   
@@ -47,7 +47,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=a290f8f4"></script>
+    <script src="../../../../_static/documentation_options.js?v=5b11b007"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -148,8 +148,8 @@
       
     
     
-    <img src="../../../../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.1.dev2+g70daea44 documentation - Home"/>
-    <img src="../../../../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.1.dev2+g70daea44 documentation - Home"/>
+    <img src="../../../../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.1.dev7+g5a826e65 documentation - Home"/>
+    <img src="../../../../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.1.dev7+g5a826e65 documentation - Home"/>
   
   
 </a></div>
@@ -956,7 +956,7 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lenskit.metrics.ranking.</span></span><span class="sig-name descname"><span class="pre">DCG</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LogRankWeight()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">discount</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lenskit.metrics.ranking.DCG" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">lenskit.metrics.ranking._base.ListMetric</span></code>, <a class="reference internal" href="RankingMetricBase.html#lenskit.metrics.ranking.RankingMetricBase" title="lenskit.metrics.ranking._base.RankingMetricBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lenskit.metrics.ranking._base.RankingMetricBase</span></code></a></p>
 <p>Compute the _unnormalized_ discounted cumulative gain <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../../../references.html#id49" title="Kalervo Järvelin and Jaana Kekäläinen. Cumulated gain-based evaluation of IR techniques. ACM Transactions on Information Systems, 20(4):422–446, October 2002. doi:10.1145/582415.582418.">JarvelinKekalainen02</a>]</span>.</p>
-<p>Discounted cumultative gain is computed as:</p>
+<p>Discounted cumulative gain is computed as:</p>
 <div class="math notranslate nohighlight">
 \[\begin{align*}
 \mathrm{DCG}(L,u) &amp; = \sum_{i=1}^{|L|} \frac{r_{ui}}{d(i)}
@@ -984,6 +984,13 @@ cases, items not present in the truth data have a gain of 0.</p></li>
 <dt class="field-even">Stability<span class="colon">:</span></dt>
 <dd class="field-even">Caller (see <span><a class="reference internal" href="../../../../releases/index.html#stability-levels"><span class="std std-ref">Stability Levels</span></a></span>).</dd>
 </dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lenskit.metrics.ranking.DCG.OPT_DIRECTION">
+<span class="sig-name descname"><span class="pre">OPT_DIRECTION</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Final</span><span class="p"><span class="pre">[</span></span><span class="pre">lenskit.metrics._base.OptDirection</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'max'</span></span><a class="headerlink" href="#lenskit.metrics.ranking.DCG.OPT_DIRECTION" title="Link to this definition">#</a></dt>
+<dd><p>The default optimization direction for this metric.</p>
+<p>Metrics with no specific good or bad value should have a direction of <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lenskit.metrics.ranking.DCG.weight">
 <span class="sig-name descname"><span class="pre">weight</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="RankWeight.html#lenskit.metrics.ranking.RankWeight" title="lenskit.metrics.ranking._weighting.RankWeight"><span class="pre">lenskit.metrics.ranking._weighting.RankWeight</span></a></span><a class="headerlink" href="#lenskit.metrics.ranking.DCG.weight" title="Link to this definition">#</a></dt>
@@ -1083,6 +1090,7 @@ The base implementation returns the class name by default.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.metrics.ranking.DCG"><code class="docutils literal notranslate"><span class="pre">lenskit.metrics.ranking.DCG</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.metrics.ranking.DCG.OPT_DIRECTION"><code class="docutils literal notranslate"><span class="pre">lenskit.metrics.ranking.DCG.OPT_DIRECTION</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.metrics.ranking.DCG.weight"><code class="docutils literal notranslate"><span class="pre">lenskit.metrics.ranking.DCG.weight</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.metrics.ranking.DCG.discount"><code class="docutils literal notranslate"><span class="pre">lenskit.metrics.ranking.DCG.discount</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lenskit.metrics.ranking.DCG.gain"><code class="docutils literal notranslate"><span class="pre">lenskit.metrics.ranking.DCG.gain</span></code></a></li>
@@ -1133,7 +1141,7 @@ The base implementation returns the class name by default.</p>
   </p>
 </div>
       
-        <div class="footer-item">LensKit version 2026.6.1.dev2+g70daea44.</div>
+        <div class="footer-item">LensKit version 2026.6.1.dev7+g5a826e65.</div>
       
         <div class="footer-item"><p>
     This material is partially based upon work supported by the National Science Foundation under
