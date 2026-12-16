@@ -1,0 +1,42 @@
+lenskit.metrics.ranking.SignedNDCG
+==================================
+
+.. py:class:: lenskit.metrics.ranking.SignedNDCG(n = None, *, gain, k = None, weight = LogRankWeight(), discount = None)
+   :canonical: lenskit.metrics.ranking._dcg.SignedNDCG
+
+   Bases: :py:obj:`NDCG`
+
+
+   Compute the signed normalized discounted cumulative gain
+   :cite:p:`SignAwareEval`.
+
+   Signed NDCG distinguishes recommended items the user explicitly disliked
+   from items with no feedback.  It uses the gain field of the test data
+   without clipping negative values: recommended items with negative gains
+   subtract their weighted gain from the DCG, while the ideal DCG is computed
+   from the positive gains only.  With a gain field that is 1 for positive
+   items, :math:`-\gamma` for negative items, and 0 otherwise, this is the
+   Signed NDCG of :cite:t:`SignAwareEval`, and it equals binary :class:`~lenskit.metrics.NDCG`
+   when there are no negative items.
+
+   Values can be negative and are not bounded below by -1; the lower bound
+   depends on the list length, so these values should be reported with an
+   explicit ``n``.  The discount of :cite:t:`SignAwareEval` corresponds to
+   ``weight=LogRankWeight(offset=1)``.
+
+   :param n: The maximum recommendation list length to consider (longer lists are
+             truncated).
+   :param gain: The field on the test data containing signed gain values (e.g. 1
+                for positive items and a negative value for negative items).
+   :param weight: The rank weighting to use.
+   :param discount: The discount function to use.  It is deprecated in favor of the
+                    ``weight`` option.
+
+   :Stability: Experimental
+
+
+   .. py:property:: label
+
+      The metric's default label in output.
+      The base implementation returns the class name by default.
+

@@ -1,7 +1,7 @@
 lenskit.metrics.ranking.NDCG
 ============================
 
-.. py:class:: lenskit.metrics.ranking.NDCG(n = None, *, k = None, weight = LogRankWeight(), discount = None, gain = None)
+.. py:class:: lenskit.metrics.ranking.NDCG(n = None, *, k = None, weight = LogRankWeight(), discount = None, gain = None, _clip_negative = True)
    :canonical: lenskit.metrics.ranking._dcg.NDCG
 
    Bases: :py:obj:`lenskit.metrics.ranking._base.ListMetric`, :py:obj:`lenskit.metrics.ranking._base.RankingMetricBase`
@@ -30,7 +30,10 @@ lenskit.metrics.ranking.NDCG
        Negative gains are clipped to zero before computing NDCG.
        This keeps the metric bounded between 0 and 1 and prevents cases where
        negative gains can lead to misleading positive scores due to
-       cancellation effects.
+       cancellation effects.  To let explicitly negative feedback count
+       against a list, as in sign-aware evaluation :cite:p:`SignAwareEval`,
+       use :class:`~lenskit.metrics.SignedNDCG` instead of configuring this class.
+
    :param n: The maximum recommendation list length to consider (longer lists are
              truncated).
    :param weight: The rank weighting to use.
@@ -65,6 +68,10 @@ lenskit.metrics.ranking.NDCG
 
    .. py:attribute:: gain
       :type:  str | None
+
+
+   .. py:attribute:: clip_negative
+      :type:  bool
 
 
    .. py:property:: label
