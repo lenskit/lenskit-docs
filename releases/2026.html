@@ -13,7 +13,7 @@
 <meta property="og:description" content="2026 builds on the foundation of 2025 to improve the ergonomics of data access, querying, and metrics, and clean up some APIs that seemed good at the time, while making it even easier to use LensKi..." />
 <meta name="description" content="2026 builds on the foundation of 2025 to improve the ergonomics of data access, querying, and metrics, and clean up some APIs that seemed good at the time, while making it even easier to use LensKi..." />
 
-    <title>2026 Releases &#8212; LensKit 2026.6.1.dev18+g7dad91d9 documentation</title>
+    <title>2026 Releases &#8212; LensKit 2026.6.1.dev40+gb5795796 documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9c1b1692"></script>
+    <script src="../_static/documentation_options.js?v=740c6e3d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -149,8 +149,8 @@
       
     
     
-    <img src="../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.1.dev18+g7dad91d9 documentation - Home"/>
-    <img src="../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.1.dev18+g7dad91d9 documentation - Home"/>
+    <img src="../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.1.dev40+gb5795796 documentation - Home"/>
+    <img src="../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.1.dev40+gb5795796 documentation - Home"/>
   
   
 </a></div>
@@ -553,6 +553,12 @@ rough corners polished off the interfaces, and hopefully fewer bugs.</p>
 <li><p>Add <a class="reference internal" href="../api/lenskit/metrics/Metric.html#lenskit.metrics.Metric.OPT_DIRECTION" title="lenskit.metrics.Metric.OPT_DIRECTION"><code class="xref py py-attr docutils literal notranslate"><span class="pre">lenskit.metrics.Metric.OPT_DIRECTION</span></code></a> to allow metrics to specify their optimization directions (<a class="extlink-issue reference external" href="https://github.com/lenskit/lkpy/issues/1268" rel="noreferrer" target="_blank">🐞 1268</a>, <a class="extlink-pr reference external" href="https://github.com/lenskit/lkpy/pull/1291" rel="noreferrer" target="_blank">⛙ 1291</a>).</p></li>
 <li><p>Add <code class="xref py py-class docutils literal notranslate"><span class="pre">SignedNDCG</span></code> metric <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../references.html#id64" title="Minchan Kim, Jungmin Hwang, and Hyunwoo Park. What gets measured gets managed: sign-aware recommendation needs sign-aware evaluation. September 2026. arXiv:2609.33346, doi:10.48550/arXiv.2609.33346.">KHP26</a>]</span> (<a class="extlink-pr reference external" href="https://github.com/lenskit/lkpy/pull/1273" rel="noreferrer" target="_blank">⛙ 1273</a> by <a class="extlink-user reference external" href="https://github.com/goldtan" rel="noreferrer" target="_blank">&#64;goldtan</a>).</p></li>
 <li><p>🐞 Fixed bug in <code class="xref py py-class docutils literal notranslate"><span class="pre">RankBiasedEntropy</span></code> that incorrectly aggregates weights for unknown items (<a class="extlink-pr reference external" href="https://github.com/lenskit/lkpy/pull/1296" rel="noreferrer" target="_blank">⛙ 1296</a> by <a class="extlink-user reference external" href="https://github.com/Zephyr4772" rel="noreferrer" target="_blank">&#64;Zephyr4772</a>).</p></li>
+<li><p>Add configurable tuning metrics.  <code class="docutils literal notranslate"><span class="pre">search.metric</span></code> can be a metric class name
+(with <code class="docutils literal notranslate"><span class="pre">NDCG&#64;5</span></code> as shorthand for <code class="docutils literal notranslate"><span class="pre">n=5</span></code>), a <code class="docutils literal notranslate"><span class="pre">module:Class</span></code> path, or a table with a
+<code class="docutils literal notranslate"><span class="pre">name</span></code> and metric options, such as <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;RBP&quot;,</span> <span class="pre">patience</span> <span class="pre">=</span> <span class="pre">0.5</span> <span class="pre">}</span></code>.  The tuner
+now uses the metric’s <code class="docutils literal notranslate"><span class="pre">OPT_DIRECTION</span></code> to decide whether to minimize or maximize it
+(<a class="extlink-issue reference external" href="https://github.com/lenskit/lkpy/issues/1255" rel="noreferrer" target="_blank">🐞 1255</a>, <a class="extlink-pr reference external" href="https://github.com/lenskit/lkpy/pull/1287" rel="noreferrer" target="_blank">⛙ 1287</a>).</p></li>
+<li><p><a class="reference internal" href="../api/lenskit/data/DatasetBuilder.html#lenskit.data.DatasetBuilder" title="lenskit.data.DatasetBuilder"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetBuilder</span></code></a> now supports Polars data frames (<a class="extlink-issue reference external" href="https://github.com/lenskit/lkpy/issues/1230" rel="noreferrer" target="_blank">🐞 1230</a>, <a class="extlink-pr reference external" href="https://github.com/lenskit/lkpy/pull/1247" rel="noreferrer" target="_blank">⛙ 1247</a> by <a class="extlink-user reference external" href="https://github.com/appleweiping" rel="noreferrer" target="_blank">&#64;appleweiping</a>).</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -948,7 +954,7 @@ locks out of the work path (<a class="extlink-pr reference external" href="https
   </p>
 </div>
       
-        <div class="footer-item">LensKit version 2026.6.1.dev18+g7dad91d9.</div>
+        <div class="footer-item">LensKit version 2026.6.1.dev40+gb5795796.</div>
       
         <div class="footer-item"><p>
     This material is partially based upon work supported by the National Science Foundation under

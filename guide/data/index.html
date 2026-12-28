@@ -13,7 +13,7 @@
 <meta property="og:description" content="LensKit provides a unified data model for recommender systems data along with classes and utility functions for working with it, described in this section of the manual. Getting started with the da..." />
 <meta name="description" content="LensKit provides a unified data model for recommender systems data along with classes and utility functions for working with it, described in this section of the manual. Getting started with the da..." />
 
-    <title>Datasets &#8212; LensKit 2026.6.1.dev18+g7dad91d9 documentation</title>
+    <title>Datasets &#8212; LensKit 2026.6.1.dev40+gb5795796 documentation</title>
   
   
   
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=9c1b1692"></script>
+    <script src="../../_static/documentation_options.js?v=740c6e3d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -149,8 +149,8 @@
       
     
     
-    <img src="../../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.1.dev18+g7dad91d9 documentation - Home"/>
-    <img src="../../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.1.dev18+g7dad91d9 documentation - Home"/>
+    <img src="../../_static/lenskit-wordmark.png" class="logo__image only-light" alt="LensKit 2026.6.1.dev40+gb5795796 documentation - Home"/>
+    <img src="../../_static/lenskit-wordmark.png" class="logo__image only-dark pst-js-only" alt="LensKit 2026.6.1.dev40+gb5795796 documentation - Home"/>
   
   
 </a></div>
@@ -742,6 +742,39 @@ data sources.</p>
 </tbody>
 </table>
 </div>
+<section id="polars-and-arrow-stream-inputs">
+<h3>Polars and Arrow Stream Inputs<a class="headerlink" href="#polars-and-arrow-stream-inputs" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../../api/lenskit/data/DatasetBuilder.html#lenskit.data.DatasetBuilder" title="lenskit.data.DatasetBuilder"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetBuilder</span></code></a> accepts tables that implement the <a class="reference external" href="https://arrow.apache.org/docs/format/CDataInterface/PyCapsuleInterface.html" rel="noreferrer" target="_blank">Arrow PyCapsule
+stream interface</a>, including Polars data frames and Arrow record batch readers.
+Polars is optional and is not imported by LensKit. Install <code class="docutils literal notranslate"><span class="pre">lenskit[polars]</span></code>
+to include it, or use an existing Polars installation. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lenskit.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetBuilder</span>
+
+<span class="n">ratings</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"user_id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+    <span class="s2">"item_id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span>
+    <span class="s2">"rating"</span><span class="p">:</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="n">builder</span> <span class="o">=</span> <span class="n">DatasetBuilder</span><span class="p">()</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_interactions</span><span class="p">(</span>
+    <span class="s2">"rating"</span><span class="p">,</span> <span class="n">ratings</span><span class="p">,</span> <span class="n">entities</span><span class="o">=</span><span class="p">[</span><span class="s2">"user"</span><span class="p">,</span> <span class="s2">"item"</span><span class="p">],</span> <span class="n">missing</span><span class="o">=</span><span class="s2">"insert"</span>
+<span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The same table interface is available for entity tables, scalar and list
+attribute tables, and the <code class="docutils literal notranslate"><span class="pre">remove</span></code> table for filtering interactions. Tables
+must contain explicit ID columns such as <code class="docutils literal notranslate"><span class="pre">user_id</span></code> or <code class="docutils literal notranslate"><span class="pre">item_id</span></code>. Pandas
+entity data frames retain their existing index-based ID behavior.</p>
+<p>Streams are consumed once into an Arrow table. Entity ID columns in interaction
+and filter tables are resolved directly against entity vocabularies, while
+stored view types and large or fixed-size list attributes are cast to Arrow
+types supported by PyArrow table kernels, preserving null lists distinct from
+empty lists. Collect a Polars lazy frame before passing it to the builder. This
+input support does not change the formats returned by dataset or evaluation
+methods.</p>
+</section>
 </section>
 <section id="loading-common-datasets">
 <h2>Loading Common Datasets<a class="headerlink" href="#loading-common-datasets" title="Link to this heading">#</a></h2>
@@ -848,7 +881,10 @@ compatibility for reading older dataset versions.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interaction-statistics">Interaction Statistics</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-datasets">Creating Datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-datasets">Creating Datasets</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polars-and-arrow-stream-inputs">Polars and Arrow Stream Inputs</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-common-datasets">Loading Common Datasets</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-datasets">Saving Datasets</a></li>
 </ul>
@@ -894,7 +930,7 @@ compatibility for reading older dataset versions.</p></li>
   </p>
 </div>
       
-        <div class="footer-item">LensKit version 2026.6.1.dev18+g7dad91d9.</div>
+        <div class="footer-item">LensKit version 2026.6.1.dev40+gb5795796.</div>
       
         <div class="footer-item"><p>
     This material is partially based upon work supported by the National Science Foundation under

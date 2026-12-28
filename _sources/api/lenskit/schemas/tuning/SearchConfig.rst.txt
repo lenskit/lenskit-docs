@@ -43,11 +43,14 @@ lenskit.schemas.tuning.SearchConfig
 
 
    .. py:attribute:: metric
-      :type:  str | None
+      :type:  str | MetricConfig | None
       :value: None
 
 
-      The metric to use.
+      The metric to optimize.  This is either a metric name (a class in
+      :mod:`lenskit.metrics`, a ``module:Class`` path, or ``Name@N`` as shorthand
+      for ``n=N``) or a table with a ``name`` and options for the metric.  The
+      metric must set :attr:`~lenskit.metrics.Metric.OPT_DIRECTION`.
 
 
    .. py:attribute:: list_length
@@ -121,12 +124,6 @@ lenskit.schemas.tuning.SearchConfig
 
 
       The frequency for saving checkpoints (only supported by Ray).
-
-
-   .. py:method:: resolved_direction()
-
-      Get the metric optimization direction.
-
 
 
    .. py:method:: update_max_points(n)
